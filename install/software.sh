@@ -122,6 +122,7 @@ pacman=(
   kitty
   tmux
   bitwarden
+  bitwarden-cli
   obs-studio
   minikube
   qbittorrent

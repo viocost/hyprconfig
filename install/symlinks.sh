@@ -34,6 +34,16 @@ ln -s "$REPO_ROOT/zsh/zshrc" ~/.zshrc
 rm -rf ~/.config/aliasrc 2>/dev/null
 ln -s "$REPO_ROOT/zsh/aliasrc" ~/.config/
 
+echo "Linking SSH config and public keys (private keys live in Bitwarden)..."
+makedir ~/.ssh
+chmod 700 ~/.ssh
+rm -f ~/.ssh/config 2>/dev/null
+ln -s "$REPO_ROOT/ssh/config" ~/.ssh/config
+for pubkey in "$REPO_ROOT/ssh"/*.pub; do
+  rm -f ~/.ssh/"$(basename "$pubkey")" 2>/dev/null
+  ln -s "$pubkey" ~/.ssh/
+done
+
 echo "Processing config directory..."
 
 # Iterate through all directories in config/

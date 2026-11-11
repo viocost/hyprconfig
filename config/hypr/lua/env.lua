@@ -47,3 +47,6 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
 -- Scripts path
 hl.env("SCRIPTS", home .. "/.local/bin/scripts")
+
+-- SSH keys are served by the Bitwarden desktop app (autostarted in hyprland.lua)
+hl.env("SSH_AUTH_SOCK", home .. "/.bitwarden-ssh-agent.sock")
