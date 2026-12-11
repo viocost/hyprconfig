@@ -44,6 +44,7 @@ hl.bind(mod .. " + SHIFT + Return", hl.dsp.exec_cmd("thunar"))
 
 hl.bind(mod .. " + x", hl.dsp.exec_cmd("hyprctl kill"))
 hl.bind("CTRL + SHIFT + E", hl.dsp.exec_cmd("emacs"))
+hl.bind("CTRL + SHIFT + O", hl.dsp.exec_cmd("obsidian"))
 hl.bind("CTRL + SHIFT + N", hl.dsp.exec_cmd("neovide --neovim-bin /home/kostia/.local/bin/lvim"))
 hl.bind(mod .. " + N", hl.dsp.exec_cmd("~/.local/bin/scripts/cli/rofi-neovide.sh"))
 hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("kitty -e bpytop"))

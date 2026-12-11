@@ -31,7 +31,8 @@
 		"modules":[
       "custom/usb",
       "memory",
-      "cpu",
+      "custom/cpu-label",
+      "custom/cpu",
       "temperature",
 		]
 	},
