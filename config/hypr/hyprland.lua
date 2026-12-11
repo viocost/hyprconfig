@@ -13,20 +13,20 @@
 ------------------------------------------------------------------------------
 _G.MONITORS = {}
 do
-    local path = (os.getenv("HOME") or "") .. "/.config/hypr/hyprland/monitor-vars.conf"
-    local f = io.open(path, "r")
-    if f then
-        for line in f:lines() do
-            local n, name = line:match("^%s*%$monitor(%d+)%s*=%s*([^#]-)%s*$")
-            if not n then
-                n, name = line:match("^%s*%$monitor(%d+)%s*=%s*([^#]-)%s*#")
-            end
-            if n and name and name ~= "" then
-                _G.MONITORS[tonumber(n)] = name
-            end
-        end
-        f:close()
+  local path = (os.getenv("HOME") or "") .. "/.config/hypr/hyprland/monitor-vars.conf"
+  local f = io.open(path, "r")
+  if f then
+    for line in f:lines() do
+      local n, name = line:match("^%s*%$monitor(%d+)%s*=%s*([^#]-)%s*$")
+      if not n then
+        n, name = line:match("^%s*%$monitor(%d+)%s*=%s*([^#]-)%s*#")
+      end
+      if n and name and name ~= "" then
+        _G.MONITORS[tonumber(n)] = name
+      end
     end
+    f:close()
+  end
 end
 
 ------------------------------------------------------------------------------
@@ -60,19 +60,22 @@ require("lua/hyprcaffeine")
 -- See https://wiki.hypr.land/Configuring/Basics/Autostart/
 ------------------------------------------------------------------------------
 hl.on("hyprland.start", function()
-    -- Generate hyprpaper.conf + monitor-env.sh from monitor-vars.conf
-    hl.exec_cmd("apply-monitor-vars")
+  -- Generate hyprpaper.conf + monitor-env.sh from monitor-vars.conf
+  hl.exec_cmd("apply-monitor-vars")
 
-    hl.exec_cmd("~/.config/waybar/launch.sh")
-    hl.exec_cmd("~/hyprconfig/hypr-lua-shim/run.sh autoname hyprland-autoname-workspaces --config ~/.config/hypr/hyprland-autoname-workspaces.toml")
-    hl.exec_cmd("swaync")
-    hl.exec_cmd("hypridle")
-    hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("nm-applet")
-    hl.exec_cmd("blueman-tray")
-    hl.exec_cmd("hyprpolkitagent")
+  hl.exec_cmd("~/.config/hypr/session-activation.sh")
+  hl.exec_cmd("~/.config/waybar/launch.sh")
+  hl.exec_cmd(
+    "~/hyprconfig/hypr-lua-shim/run.sh autoname hyprland-autoname-workspaces --config ~/.config/hypr/hyprland-autoname-workspaces.toml")
+  hl.exec_cmd("swaync")
+  hl.exec_cmd("hypridle")
+  hl.exec_cmd("hyprpaper")
+  hl.exec_cmd("nm-applet")
+  hl.exec_cmd("blueman-tray")
+  hl.exec_cmd("hyprpolkitagent")
+  hl.exec_cmd("bitwarden-desktop") -- SSH agent (see SSH_AUTH_SOCK in lua/env.lua)
 
-    -- GTK theme (was `exec` in decoration.conf)
-    hl.exec_cmd([[gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"]])
-    hl.exec_cmd([[gsettings set org.gnome.desktop.interface gtk-theme "adw-gtk3"]])
+  -- GTK theme (was `exec` in decoration.conf)
+  hl.exec_cmd([[gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"]])
+  hl.exec_cmd([[gsettings set org.gnome.desktop.interface gtk-theme "adw-gtk3"]])
 end)

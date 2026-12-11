@@ -47,7 +47,17 @@ If you enabled fingerprint authentication during install:
 ~/hyprconfig/install/fingerprint-manager.sh test
 ```
 
-### 3. Reboot
+### 3. SSH Keys (Bitwarden)
+
+SSH private keys are never stored in `~/.ssh`. They live in Bitwarden as "SSH key" items, and the Bitwarden desktop app (autostarted by Hyprland) serves them on `~/.bitwarden-ssh-agent.sock`, which `SSH_AUTH_SOCK` points at (set in `config/hypr/lua/env.lua` and `zsh/zshrc`).
+
+1. In Bitwarden, open Settings and turn on **Enable SSH agent**.
+2. Make sure the `dev_key` SSH key item is in the vault.
+3. Check that the agent serves it: `ssh-add -l`
+
+`ssh/config` and the public keys in `ssh/` are linked into `~/.ssh` by `install/symlinks.sh`. The `.pub` files tell ssh which key to request from the agent. To add a key, import it into Bitwarden, then put its `.pub` file in `ssh/` and add a `Host` block with `IdentityFile ~/.ssh/<name>.pub`.
+
+### 4. Reboot
 
 Reboot to apply all system changes:
 ```bash
@@ -63,7 +73,7 @@ hyprconfig/
 │
 ├── install/            # Installation scripts
 │   ├── software.sh     # Package installation (pacman/yay) with prompt_install
-│   └── git.sh          # Git and SSH configuration
+│   └── git.sh          # Git setup; waits for the Bitwarden SSH agent
 │
 ├── config/             # Configuration files
 │   ├── hypr/          # Hyprland configs
@@ -117,7 +127,7 @@ hyprconfig/
 
 ### Applications
 - chromium, firefox
-- bitwarden
+- bitwarden, bitwarden-cli (the desktop app is also the SSH agent)
 - remmina (remote desktop)
 - thunar (file manager)
 

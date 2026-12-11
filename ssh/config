@@ -1,0 +1,6 @@
+# Private keys live in Bitwarden; its desktop app serves them over
+# ~/.bitwarden-ssh-agent.sock. IdentityFile points at the public key so ssh
+# asks the agent for that specific key instead of offering every one it holds.
+Host *
+    IdentityFile ~/.ssh/dev_key.pub
+    IdentitiesOnly yes

@@ -154,8 +154,11 @@ export PAGER=less
 export TERMINAL=kitty
 export ORG_ROAM_DB_PATH=~/.config/emacs/.local/cache/org-roam.db
 
+# SSH keys come from the Bitwarden desktop agent; keep a forwarded agent over SSH
+[[ -z $SSH_CONNECTION ]] && export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
+
 #PATH
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$HOME/.local/bin:$HOME/projects/rubato/target/release:$PATH"
 
 
 vlogin() {
